@@ -204,11 +204,11 @@ items = [("Z axis", "ball screw, LM guide, stepper (MISUMI)"), ("X carriage", "d
          ("Head", "SiC tool · AlN heater · MACOR · water jacket · load cell · flexure"), ("Optics", "dual-view prism, 5 MP camera"),
          ("Stage", "UVW alignment, vacuum chuck with preheat"), ("Safety", "PC cover, door interlock, E-stop")]
 text(s, 7.6, 2.0, 5.1, 4.6, [(f"**{a}**   {b}", {"after": 11}) for a, b in items], 15, INK, spacing=1.1)
-src(s, "97 parts modelled. 44 of them are MISUMI vendor STEP files used without modification; the rest are my own parts or grade-level approximations.")
+src(s, "97 parts modelled. 44 of them (17 MISUMI part numbers) are vendor STEP files used without modification; the rest are my own parts or grade-level approximations.")
 num(s)
 notes(s, "장비는 뒤쪽 기둥에 헤드를 매단 C자 구조입니다. 앞과 옆이 열려 있어서 학생이 공정을 직접 볼 수 있습니다. "
          "헤드는 위에서부터 로드셀, 수랭 자켓, 단열용 MACOR, 히터, 툴 순서로 쌓았고, 로드셀 아래에 플렉셔가 들어갑니다. 이 플렉셔가 첫 번째 설계 판단입니다. "
-         "부품은 97개를 모델링했고, 그중 구동부 44개는 미스미 정품 STEP 파일을 수정 없이 썼습니다.")
+         "부품은 97개를 모델링했고, 그중 44개는 미스미 정품 17개 형번의 STEP 파일을 수정 없이 썼습니다.")
 
 # 6 ------------------------------------------------------------------ poses
 s = new()
