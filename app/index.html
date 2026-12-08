@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCB Desktop Bonder v2 — 교육용 탁상형 TC 본더 가상 장비</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">TCB<span>v2</span></div>
+    <div>
+      <h1>교육용 탁상형 TC 본더 — <b>가상 장비 v2</b> (중간 과제)</h1>
+      <p class="sub">조건 하나를 바꾸고, 장비가 어떻게 움직이고 어떤 결과가 나오는지 봅니다 · 모든 수치는 <b>[모의]</b> 출력 — 실물 시험값 아님</p>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="run" class="on">① 장비 운전</button>
+    <button data-tab="scn">② 시나리오 9종</button>
+  </nav>
+</header>
+
+<main>
+<!-- ===================== ① 운전 ===================== -->
+<section id="tab-run" class="tab on">
+  <aside class="panel left">
+    <div class="card">
+      <h3>운전</h3>
+      <div class="btnrow">
+        <button id="bStart" class="primary">▶ 공정 시작</button>
+        <button id="bPause">⏸ 일시정지</button>
+        <button id="bCsv">CSV 저장</button>
+      </div>
+      <button id="bEstop" class="estop">비상정지 (모의)</button>
+      <label class="row">배속 <input id="speed" type="range" min="1" max="40" value="10"><span id="speedV">10×</span></label>
+    </div>
+
+    <div class="card">
+      <h3>레시피</h3>
+      <div class="grid2" id="recipe"></div>
+    </div>
+
+    <div class="card">
+      <h3>장비 구성 · 인터록</h3>
+      <div class="sw" id="switches"></div>
+      <p class="hint">도어는 공정 중에도 바꿀 수 있습니다(축 정지). 냉각수를 끄면 가열 단계에서 인터록이 걸립니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>시나리오 불러오기</h3>
+      <div class="scen" id="scenBtns"></div>
+      <p class="hint">버튼을 누르면 레시피와 구성이 바뀌고 바로 시작합니다.</p>
+    </div>
+  </aside>
+
+  <div class="center">
+    <div class="viewer" id="viewer">
+      <div class="hud">
+        <div id="stateChip" class="chip">대기</div>
+        <div id="modeChip" class="chip ghost"></div>
+      </div>
+      <div class="hud right">
+        <button data-cam="iso">전체</button><button data-cam="head">헤드 확대</button><button data-cam="front">정면</button>
+        <label class="mini"><input type="checkbox" id="showCover"> 안전 커버</label>
+      </div>
+      <div class="readout" id="readout"></div>
+    </div>
+    <div class="flow" id="flow"></div>
+    <div class="charts">
+      <div class="chartbox"><div class="ct">온도 [°C] <span class="lg"><i style="--c:#e4572e"></i>히터 <i style="--c:#1f6feb"></i>범프 계면 <i style="--c:#555;--d:dashed"></i>설정값</span></div><canvas id="cT"></canvas></div>
+      <div class="chartbox"><div class="ct">하중 [N] <span class="lg"><i style="--c:#2e7d32"></i>참값 <i style="--c:#9ccc65"></i>로드셀 측정 <i style="--c:#555;--d:dashed"></i>설정값</span></div><canvas id="cF"></canvas></div>
+      <div class="chartbox"><div class="ct">툴 높이 Z [mm] <span class="lg"><i style="--c:#00897b"></i>툴 <i style="--c:#c62828;--d:dashed"></i>접촉 높이</span></div><canvas id="cZ"></canvas></div>
+    </div>
+  </div>
+
+  <aside class="panel right">
+    <div class="card">
+      <h3>공정 결과 판정 <small>교육용 규칙</small></h3>
+      <div id="resultBox" class="result">공정을 시작하세요.</div>
+    </div>
+    <div class="card">
+      <h3>압력 환산</h3>
+      <div id="pressBox" class="result"></div>
+    </div>
+    <div class="card">
+      <h3>이벤트 로그</h3>
+      <div id="eventLog" class="log"></div>
+    </div>
+  </aside>
+</section>
+
+<!-- ===================== ② 시나리오 ===================== -->
+<section id="tab-scn" class="tab">
+  <div class="cmpbar">
+    <div>조건을 <b>하나씩만</b> 바꾼 9가지 공정을 한 번에 실행합니다. 각 줄은 전체 공정 1회 시뮬레이션이며, 결과는 파이썬 원본(simulator/results_v2)과 같습니다.</div>
+    <div class="btnrow"><button id="bScn" class="primary">9종 실행</button></div>
+  </div>
+  <div class="card"><div id="scnTable" class="result"></div></div>
+  <div class="charts two">
+    <div class="chartbox wide"><div class="ct">범프 계면 온도 [°C] <span class="lg" id="scnLgT"></span></div><canvas id="sT"></canvas></div>
+    <div class="chartbox wide"><div class="ct">하중 참값 [N] <span class="lg" id="scnLgF"></span></div><canvas id="sF"></canvas></div>
+  </div>
+</section>
+</main>
+
+<footer>TCB Desktop Bonder v2 · 중간 CAD 97부품 · 엔진 app/js/engine.js = src/tcb_simulator_v2.py 이식 (10 ms 고정 스텝) · 후속: <a href="https://myoungm.github.io/TCB_DigitalTwin_v3/">TCB Digital Twin v3 (기말)</a> · 표기: [목표]/[가정]/[계산]/[모의]</footer>
+
+<script src="vendor/three.min.js"></script>
+<script src="assets/tcb_mesh.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

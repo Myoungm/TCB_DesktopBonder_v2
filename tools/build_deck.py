@@ -20,6 +20,7 @@ OUT = os.path.join(ROOT, "deck", "TCB_DesktopBonder_v2_발표.pptx")
 VIDEO = os.path.join(ROOT, "simulator", "TCB_작동방식.mp4")
 TWIN = "myoungm.github.io/TCB_DigitalTwin_v3"
 REPO = "github.com/Myoungm/TCB_DesktopBonder_v2"
+WEB = "myoungm.github.io/TCB_DesktopBonder_v2"
 
 INK, MUTE, LINE = RGBColor(0x1D, 0x24, 0x2C), RGBColor(0x6B, 0x75, 0x80), RGBColor(0xD5, 0xDA, 0xE0)
 BAD, GOOD, WHITE, DARK = RGBColor(0xE8, 0x64, 0x2C), RGBColor(0x1F, 0x6F, 0xD1), RGBColor(255, 255, 255), RGBColor(0x14, 0x19, 0x20)
@@ -111,8 +112,9 @@ def head(s, claim, section=None):
     text(s, 0.7, 0.72, 11.9, 1.2, claim, 30, INK, LAT_B, spacing=1.0, after=0)
 
 
+NUMS = {}
 def num(s):
-    text(s, 12.2, 7.0, 0.5, 0.3, str(len(prs.slides)), 10, MUTE, align=PP_ALIGN.RIGHT, after=0)
+    NUMS[s.slide_id] = text(s, 11.9, 7.0, 0.8, 0.3, "", 10, MUTE, align=PP_ALIGN.RIGHT, after=0)
 
 
 def src(s, t, x=0.7, y=6.95):
@@ -281,7 +283,7 @@ head(s, f"The joint runs about {dT_if:.0f} K below the heater and melts {lag:.1f
 pic(s, FIG("heater_iface.png"), 0.6, 1.95, 7.0, 4.6, center=False)
 text(s, 8.1, 2.1, 4.6, 4.4, [
     "The controller regulates the heater. The solder only knows the interface.",
-    "If the screen showed one temperature, a student would read the heater number and think the joint was there.",
+    f"Without cooling water the load cell above the heater reaches {lc_dry:.0f} °C, so water flow is interlocked to the heater.",
     "**So the virtual machine plots both, and the pass/fail rule uses the interface.**"], 15.5, INK, spacing=1.12, after=12)
 src(s, "Calculated. Transient 1D model with the die and bumps in contact, 400 °C recipe, chuck preheated to 150 °C.")
 num(s)
@@ -437,7 +439,7 @@ s = new(True)
 text(s, 0.8, 0.55, 8, 0.35, "WHAT CAME NEXT", 11, RGBColor(0x9A, 0xA3, 0xAD), after=0)
 text(s, 0.8, 0.85, 11.8, 1.2, "In the final project I put this exact machine into a digital twin and tried to break it", 30, WHITE, LAT_B, spacing=1.0)
 cols = [("13", "defects found", "Ten were controller and safety problems I never tested here: sensor faults, noise, recovery. Three came from stacking HBM."),
-        ("2.25 → 0.21 μm", "worst-layer placement, 4-high", f"The {latB:.2f} μm side shift from slide 8 adds up when each die is aligned to the one below. Aligning to the substrate and offsetting the shift fixed it."),
+        ("2.25 → 0.21 μm", "worst-layer placement, 4-high", f"The {latB:.2f} μm side shift shown earlier adds up when each die is aligned to the one below. Aligning to the substrate and offsetting the shift fixed it."),
         ("v2", "runs in a browser", f"The twin keeps this machine as \"v2\" next to the improved controller.\n{TWIN}")]
 for i, (big, cap, body) in enumerate(cols):
     x = 0.8 + i * 4.05
@@ -450,4 +452,55 @@ notes(s, "마지막으로, 이 장비가 그다음에 어떻게 됐는지 짧게
          "특히 오늘 말씀드린 1.36 마이크로미터 밀림은, 칩 한 장일 때는 괜찮았지만 아래 칩을 기준으로 쌓으면 층마다 더해져서 결함이 됐습니다. 기판 기준으로 정렬을 바꿔서 해결했습니다. "
          "이 장비는 지금 브라우저에서 v2라는 이름으로 그대로 돌려 볼 수 있습니다. 감사합니다.")
 
-prs.save(OUT); print("saved", OUT, len(prs.slides), "slides")
+# 21 ----------------------------------------------------------------- live demo
+s = new()
+head(s, "Live: change one input and watch what it causes", "Virtual machine")
+pic(s, SHOT("web.png"), 0.6, 1.95, 7.9, 4.6, center=False)
+text(s, 8.9, 1.95, 3.9, 0.7, [("myoungm.github.io/", {"after": 0}), ("TCB_DesktopBonder_v2", {"after": 0})], 15, GOOD, LAT_B, spacing=1.0)
+text(s, 8.9, 2.68, 3.9, 0.6, "Runs in a browser, no install. Same engine as the Python simulator; all nine scenarios match.", 12.5, MUTE, spacing=1.08, after=0)
+steps = [("1", "S1  normal recipe", "contact → force control, interface lags the heater, Pass"),
+         ("2", "Force control off, flexure off", f"thermal growth → {float(SC['S6']['최대 하중[N]']):.0f} N, interlock FAULT"),
+         ("3", "Heater 250 °C", f"interface {SC['S2']['계면 최고[°C]']} °C < 241 °C → non-wet risk")]
+for i, (n_, a, b) in enumerate(steps):
+    y = 3.45 + i * 1.0
+    sh = rect(s, 8.9, y, 0.42, 0.42, INK, shape=MSO_SHAPE.OVAL); label(sh, n_, 13, WHITE, LAT_B)
+    text(s, 9.5, y - 0.02, 3.3, 0.9, [(f"**{a}**", {"after": 1}), (b, {"size": 12.5, "color": MUTE})], 14, INK, spacing=1.05)
+num(s)
+
+# ---- 순서: 본 발표 10장(약 4분 30초) + 질의응답용 숨김 슬라이드 ----
+MAIN = [1, 2, 5, 7, 8, 10, 11, 21, 19, 20]
+BACKUP = [3, 4, 6, 9, 12, 13, 14, 15, 16, 17, 18]
+lst = prs.slides._sldIdLst; ids = list(lst)
+for el in ids: lst.remove(el)
+for i in MAIN + BACKUP: lst.append(ids[i - 1])
+for k, sl in enumerate(prs.slides):
+    if k >= len(MAIN): sl._element.set("show", "0")            # 숨김: 슬라이드 쇼에서 건너뜀
+    tb = NUMS.get(sl.slide_id)
+    if tb:
+        r = tb.text_frame.paragraphs[0].add_run(); r.text = str(k + 1) if k < len(MAIN) else f"Backup {k + 1 - len(MAIN)}"
+        r.font.size = Pt(10); r.font.color.rgb = MUTE; r.font.name = LAT
+
+TIMED = {
+ 1: "(10초) 안녕하세요, 정명진입니다. 중간 과제로 교육용 탁상형 열압착 본더, TCB를 설계하고 가상 장비로 돌려 봤습니다. 실물은 없어서, 오늘 나오는 숫자는 모두 계산값이나 모의 결과입니다.",
+ 2: "(15초) 양산 TC 본더는 안이 보이지 않는 장비라, 학생은 칩이 들어가고 나오는 것만 봅니다. 그래서 조건 하나를 바꾸면 장비가 어떻게 움직이고, 온도와 하중이 어떻게 변하고, 어떤 불량이 나오는지까지 한 화면에서 보는 장비를 목표로 했습니다.",
+ 5: "(15초) 구조는 뒤쪽 기둥에 헤드를 단 C자 프레임이라 앞과 옆이 열려 있습니다. 부품 97개를 모델링했고, 그중 44개는 미스미 정품 STEP을 그대로 썼습니다. 이 장비에서 가장 고민했던 설계 판단 세 가지를 말씀드리겠습니다.",
+ 7: "(30초) 첫째는 하중입니다. 스텝 모터로 단단한 구조를 바로 누르면 한 스텝에 3.5 뉴턴씩 튑니다. 목표 하한이 1 뉴턴이라 이걸로는 제어가 안 됩니다. "
+    "로드셀 아래에 25 N/mm 플렉셔를 넣으면 같은 한 스텝에 15.6 밀리뉴턴만 변합니다. 덤으로, 가열하면서 헤드가 39 마이크로미터 늘어나도 하중이 218 뉴턴이 아니라 1 뉴턴만 변합니다. 이건 잠시 뒤 시연에서 직접 보여 드리겠습니다.",
+ 8: "(25초) 둘째는 누를 때 툴이 옆으로 밀리는 문제입니다. 처음 설계는 50 뉴턴에서 5.9 마이크로미터 밀렸습니다. 부품을 하나씩 단단하게 바꿔 보니, 예상한 LM 가이드가 아니라 암과 슬라이더 판이 원인이었습니다. 이 둘만 보강해서 1.36까지 줄였습니다.",
+ 10: "(25초) 셋째는 열입니다. 냉각수가 없으면 히터 바로 위 로드셀이 98도까지 올라가서, 수랭과 유량 인터록을 넣었습니다. "
+     "그리고 왼쪽 그래프처럼 실제 범프 계면은 히터보다 약 50도 낮고, 3.8초 늦게 녹습니다. 그래서 화면에는 두 온도를 따로 보여 주고, 판정은 계면 온도로 합니다.",
+ 11: "(15초) 이걸 정합 오차로 합치면 95% 기준 0.91 마이크로미터로 목표를 만족하지만, 99.7% 기준으로는 1.36이라 아직 넘습니다. 제가 가정한 부품 등급에 기댄 값이라 실측이 필요합니다.",
+ 21: "(80초) 이제 이 설계를 웹에서 직접 돌려 보겠습니다. (브라우저로 전환, 배속 20×)\n\n"
+     "[S1 버튼, 약 20초] 정상 조건 300도, 20 뉴턴입니다. 다이를 집고, 정렬하고, 내려가다가 닿는 순간 하중 제어로 바뀝니다. 온도 그래프에서 파란 계면이 빨간 히터보다 낮고 늦게 따라옵니다. 오른쪽 판정은 양호입니다.\n\n"
+     "[S6 버튼, 약 20초] 이번엔 같은 조건에서 하중 제어와 플렉셔를 끄겠습니다. 가열하면서 헤드가 늘어나니까 하중이 55 뉴턴까지 치솟고 인터록이 멈춥니다. 계면은 84도라서 솔더가 녹지도 않았습니다.\n\n"
+     "[S1 버튼 → 일시정지 없이 히터 설정만 250으로 바꾸고 공정 시작, 약 20초] 이번엔 히터만 250도로 낮춥니다. 계면이 228도에 그쳐서 기준 241도를 못 넘고, 미접합 위험이 나옵니다. 오른쪽에 어떤 기준에서 떨어졌는지 같이 나옵니다.\n\n"
+     "[시간이 남으면] 시나리오 탭을 누르면 9가지 조건을 한 번에 돌린 표가 나옵니다.\n"
+     "[인터넷이 안 될 때] 저장소의 app/index.html을 더블클릭하면 오프라인으로 열립니다. 그것도 안 되면 숨김 슬라이드 Backup 7의 영상을 씁니다.",
+ 19: "(15초) 한계는 분명합니다. 실물 검증이 없고, 물성과 부품 등급은 가정이며, 해석은 간이 모델이고, 판정 기준도 교육용입니다. 다음 단계는 부품 선정과 열 드리프트, 진직도 실측입니다.",
+ 20: "(25초) 마지막으로, 이 장비는 기말 과제에서 디지털 트윈으로 옮겨 일부러 망가뜨려 봤습니다. 결함이 13개 나왔고, 특히 오늘 말씀드린 1.36 마이크로미터 밀림은 칩을 쌓을 때 층마다 더해져서 결함이 됐습니다. 기판 기준 정렬로 해결했습니다. 감사합니다.",
+}
+by_id = {sl.slide_id: sl for sl in prs.slides}
+orig = [int(e.get("id")) for e in ids]
+for i, t in TIMED.items(): notes(by_id[orig[i - 1]], t)
+
+prs.save(OUT); print("saved", OUT, len(prs.slides), "slides,", len(MAIN), "shown")

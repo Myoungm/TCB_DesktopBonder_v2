@@ -16,12 +16,14 @@ GUIDE = """첨단패키징 중간고사 대체 과제 (PBL) — 교육용 데스
 
 [구성]
 1_최종보고서_TCB.docx / .pdf   해커톤 형식 최종 보고서
-2_발표자료_TCB.pptx / .pdf     발표 20장, 슬라이드 영어 · 발표 한국어 (슬라이드 노트에 한국어 원고, 14번에 작동 영상)
+2_발표자료_TCB.pptx / .pdf     발표 10장(약 4분 30초) + 질의응답용 숨김 슬라이드 11장, 슬라이드 영어 · 발표 한국어(노트)
+                               8번 슬라이드에서 웹 가상 장비로 라이브 시연
 3_작동방식_영상.mp4             가상 장비 작동 영상 (1분 5초, S1 정상 / S6 플렉셔 제거 FAULT)
 4_2D도면/                       가공 도면 4장 (MACOR, 수랭 자켓, Z 슬라이더, 컬럼)
 5_CAD_사진모음/                 외관·내부·부분 확대·공정 자세
 6_3D_CAD_STEP/                  3D 조립 STEP 4자세 + BOM
-7_소스코드_데이터/              설계·계산·해석·가상 장비 코드, 계산 결과, 시나리오 로그, 발표 생성 스크립트
+7_소스코드_데이터/              설계·계산·해석·가상 장비 코드, 계산 결과, 시나리오 로그, 발표 생성 스크립트,
+                               웹 가상 장비(app/index.html 더블클릭으로 오프라인 실행)
 
 [처음 제출본 대비 수정한 점]
 - 발표 자료를 이미지 슬라이드에서 편집 가능한 슬라이드로 다시 만듦 (영어 슬라이드 + 한국어 원고)
@@ -31,10 +33,12 @@ GUIDE = """첨단패키징 중간고사 대체 과제 (PBL) — 교육용 데스
 - 그래프를 같은 데이터에서 다시 그림 (S1/S6 하중·계면 온도 비교 추가)
 - 시나리오 표의 S4·S9 설명을 데이터에 맞게 고침
 - 발표 마지막 장에 기말 과제(디지털 트윈 v3)로 이어지는 결과를 추가
+- 가상 장비를 웹으로 옮김: 파이썬 원본과 같은 모델, 시나리오 9종 결과 일치 (verify/check.js)
 - 보고서의 나머지 본문, 도면, CAD, 영상은 처음 제출본과 같음
 
 [GitHub]
 중간 과제(수정본): https://github.com/Myoungm/TCB_DesktopBonder_v2
+웹 가상 장비:      https://myoungm.github.io/TCB_DesktopBonder_v2/
 기말 과제(후속):   https://github.com/Myoungm/TCB_DigitalTwin_v3
                    https://myoungm.github.io/TCB_DigitalTwin_v3/ (브라우저에서 이 장비를 'v2'로 실행)
 
@@ -52,7 +56,7 @@ files = [
 for d in ("4_2D도면", "5_CAD_사진모음", "6_3D_CAD_STEP"):
     for p in sorted((ORIG / d).rglob("*")):
         if p.is_file(): files.append((p, p.relative_to(ORIG).as_posix()))
-for d in ("src", "tools", "analysis", "simulator/results_v2"):
+for d in ("src", "tools", "analysis", "simulator/results_v2", "app", "verify"):
     for p in sorted((ROOT / d).rglob("*")):
         if p.is_file() and "__pycache__" not in p.parts:
             files.append((p, "7_소스코드_데이터/" + p.relative_to(ROOT).as_posix()))
