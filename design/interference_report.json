@@ -1,0 +1,391 @@
+{
+  "poses": {
+    "align": {
+      "pose": {
+        "zt": 131.0,
+        "carriage_x": 0.0,
+        "optics_x": 0.0
+      },
+      "bbox": {
+        "x": [
+          -280.0,
+          280.0
+        ],
+        "y": [
+          -312.0,
+          280.0
+        ],
+        "z": [
+          -141.0,
+          540.0
+        ]
+      },
+      "size_mm": [
+        560.0,
+        592.0,
+        681.0
+      ],
+      "unexpected_interference": [],
+      "allowed_overlaps": [
+        {
+          "a": "base_plate",
+          "b": "foot_1",
+          "volume_mm3": 1170.76,
+          "allowed": true
+        },
+        {
+          "a": "base_plate",
+          "b": "foot_2",
+          "volume_mm3": 1170.76,
+          "allowed": true
+        },
+        {
+          "a": "base_plate",
+          "b": "foot_3",
+          "volume_mm3": 1170.76,
+          "allowed": true
+        },
+        {
+          "a": "base_plate",
+          "b": "foot_4",
+          "volume_mm3": 1170.76,
+          "allowed": true
+        },
+        {
+          "a": "foot_1",
+          "b": "foot_nut_1",
+          "volume_mm3": 174.358,
+          "allowed": true
+        },
+        {
+          "a": "foot_2",
+          "b": "foot_nut_2",
+          "volume_mm3": 174.358,
+          "allowed": true
+        },
+        {
+          "a": "foot_3",
+          "b": "foot_nut_3",
+          "volume_mm3": 174.358,
+          "allowed": true
+        },
+        {
+          "a": "foot_4",
+          "b": "foot_nut_4",
+          "volume_mm3": 174.358,
+          "allowed": true
+        },
+        {
+          "a": "x_screw",
+          "b": "x_BSW8",
+          "volume_mm3": 0.218,
+          "allowed": true
+        },
+        {
+          "a": "x_nut",
+          "b": "x_nut_bracket",
+          "volume_mm3": 332.246,
+          "allowed": true
+        },
+        {
+          "a": "BSX1202_screw",
+          "b": "BUN10_support",
+          "volume_mm3": 0.079,
+          "allowed": true
+        }
+      ]
+    },
+    "bond": {
+      "pose": {
+        "zt": 112.5,
+        "carriage_x": 0.0,
+        "optics_x": 100.0
+      },
+      "bbox": {
+        "x": [
+          -280.0,
+          280.0
+        ],
+        "y": [
+          -312.0,
+          280.0
+        ],
+        "z": [
+          -141.1,
+          540.0
+        ]
+      },
+      "size_mm": [
+        560.0,
+        592.0,
+        681.1
+      ],
+      "unexpected_interference": [],
+      "allowed_overlaps": [
+        {
+          "a": "base_plate",
+          "b": "foot_1",
+          "volume_mm3": 1170.76,
+          "allowed": true
+        },
+        {
+          "a": "base_plate",
+          "b": "foot_2",
+          "volume_mm3": 1170.76,
+          "allowed": true
+        },
+        {
+          "a": "base_plate",
+          "b": "foot_3",
+          "volume_mm3": 1170.76,
+          "allowed": true
+        },
+        {
+          "a": "base_plate",
+          "b": "foot_4",
+          "volume_mm3": 1170.76,
+          "allowed": true
+        },
+        {
+          "a": "foot_1",
+          "b": "foot_nut_1",
+          "volume_mm3": 174.358,
+          "allowed": true
+        },
+        {
+          "a": "foot_2",
+          "b": "foot_nut_2",
+          "volume_mm3": 174.358,
+          "allowed": true
+        },
+        {
+          "a": "foot_3",
+          "b": "foot_nut_3",
+          "volume_mm3": 174.358,
+          "allowed": true
+        },
+        {
+          "a": "foot_4",
+          "b": "foot_nut_4",
+          "volume_mm3": 174.358,
+          "allowed": true
+        },
+        {
+          "a": "x_screw",
+          "b": "x_BSW8",
+          "volume_mm3": 0.218,
+          "allowed": true
+        },
+        {
+          "a": "x_nut",
+          "b": "x_nut_bracket",
+          "volume_mm3": 332.246,
+          "allowed": true
+        },
+        {
+          "a": "BSX1202_screw",
+          "b": "BUN10_support",
+          "volume_mm3": 0.079,
+          "allowed": true
+        }
+      ]
+    },
+    "pickup": {
+      "pose": {
+        "zt": 112.5,
+        "carriage_x": 120.0,
+        "optics_x": 100.0
+      },
+      "bbox": {
+        "x": [
+          -280.0,
+          280.0
+        ],
+        "y": [
+          -312.0,
+          280.0
+        ],
+        "z": [
+          -141.1,
+          540.0
+        ]
+      },
+      "size_mm": [
+        560.0,
+        592.0,
+        681.1
+      ],
+      "unexpected_interference": [],
+      "allowed_overlaps": [
+        {
+          "a": "base_plate",
+          "b": "foot_1",
+          "volume_mm3": 1170.76,
+          "allowed": true
+        },
+        {
+          "a": "base_plate",
+          "b": "foot_2",
+          "volume_mm3": 1170.76,
+          "allowed": true
+        },
+        {
+          "a": "base_plate",
+          "b": "foot_3",
+          "volume_mm3": 1170.76,
+          "allowed": true
+        },
+        {
+          "a": "base_plate",
+          "b": "foot_4",
+          "volume_mm3": 1170.76,
+          "allowed": true
+        },
+        {
+          "a": "foot_1",
+          "b": "foot_nut_1",
+          "volume_mm3": 174.358,
+          "allowed": true
+        },
+        {
+          "a": "foot_2",
+          "b": "foot_nut_2",
+          "volume_mm3": 174.358,
+          "allowed": true
+        },
+        {
+          "a": "foot_3",
+          "b": "foot_nut_3",
+          "volume_mm3": 174.358,
+          "allowed": true
+        },
+        {
+          "a": "foot_4",
+          "b": "foot_nut_4",
+          "volume_mm3": 174.358,
+          "allowed": true
+        },
+        {
+          "a": "x_screw",
+          "b": "x_BSW8",
+          "volume_mm3": 0.218,
+          "allowed": true
+        },
+        {
+          "a": "x_nut",
+          "b": "x_nut_bracket",
+          "volume_mm3": 332.246,
+          "allowed": true
+        },
+        {
+          "a": "BSX1202_screw",
+          "b": "BUN10_support",
+          "volume_mm3": 0.079,
+          "allowed": true
+        }
+      ]
+    },
+    "home": {
+      "pose": {
+        "zt": 170.0,
+        "carriage_x": 0.0,
+        "optics_x": 100.0
+      },
+      "bbox": {
+        "x": [
+          -280.0,
+          280.0
+        ],
+        "y": [
+          -312.0,
+          280.0
+        ],
+        "z": [
+          -141.1,
+          540.0
+        ]
+      },
+      "size_mm": [
+        560.0,
+        592.0,
+        681.1
+      ],
+      "unexpected_interference": [],
+      "allowed_overlaps": [
+        {
+          "a": "base_plate",
+          "b": "foot_1",
+          "volume_mm3": 1170.76,
+          "allowed": true
+        },
+        {
+          "a": "base_plate",
+          "b": "foot_2",
+          "volume_mm3": 1170.76,
+          "allowed": true
+        },
+        {
+          "a": "base_plate",
+          "b": "foot_3",
+          "volume_mm3": 1170.76,
+          "allowed": true
+        },
+        {
+          "a": "base_plate",
+          "b": "foot_4",
+          "volume_mm3": 1170.76,
+          "allowed": true
+        },
+        {
+          "a": "foot_1",
+          "b": "foot_nut_1",
+          "volume_mm3": 174.358,
+          "allowed": true
+        },
+        {
+          "a": "foot_2",
+          "b": "foot_nut_2",
+          "volume_mm3": 174.358,
+          "allowed": true
+        },
+        {
+          "a": "foot_3",
+          "b": "foot_nut_3",
+          "volume_mm3": 174.358,
+          "allowed": true
+        },
+        {
+          "a": "foot_4",
+          "b": "foot_nut_4",
+          "volume_mm3": 174.358,
+          "allowed": true
+        },
+        {
+          "a": "x_screw",
+          "b": "x_BSW8",
+          "volume_mm3": 0.218,
+          "allowed": true
+        },
+        {
+          "a": "x_nut",
+          "b": "x_nut_bracket",
+          "volume_mm3": 332.246,
+          "allowed": true
+        },
+        {
+          "a": "BSX1202_screw",
+          "b": "BUN10_support",
+          "volume_mm3": 0.079,
+          "allowed": true
+        }
+      ]
+    }
+  },
+  "footprint_limit": [
+    600.0,
+    600.0
+  ],
+  "moving_mass_z_g": 2188.5,
+  "part_count": 97,
+  "note": "미스미 4종은 카탈로그 확인값+근사 외형으로 만든 대체 형상이다. 간섭 검사는 이 개념 형상 기준이다."
+}

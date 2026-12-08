@@ -1,0 +1,55 @@
+{
+ "verdict": "양호(모의)",
+ "state": "DONE",
+ "fault": "",
+ "checks": [
+  {
+   "item": "접합 온도",
+   "pass_": true,
+   "detail": "계면 최고 269°C (기준 ≥241), TAL 12.8 s (기준 ≥2 s)"
+  },
+  {
+   "item": "과열",
+   "pass_": true,
+   "detail": "계면 최고 269°C (기준 ≤320, 히터 최고 303°C)"
+  },
+  {
+   "item": "접촉 압력",
+   "pass_": true,
+   "detail": "범프 최대 압력 25.7 MPa (기준 ≥5)"
+  },
+  {
+   "item": "용융 중 압력",
+   "pass_": true,
+   "detail": "용융 중 최대 25.5 MPa (기준 ≤30, 범프 붕괴·브리지 위험)"
+  },
+  {
+   "item": "정렬",
+   "pass_": true,
+   "detail": "잔차 0.20 μm (합성 영상 기준 <1)"
+  }
+ ],
+ "T_iface_max": 268.53,
+ "T_heater_max": 303.429,
+ "TAL_s": 12.809999999999771,
+ "F_max": 20.2232,
+ "p_bump_max_MPa": 25.748977961088134,
+ "p_molten_max_MPa": 25.50066039174023,
+ "bump_area_mm2": 0.7853981633974485,
+ "time_s": 78.46000000000323,
+ "z_pulses_total": 272000,
+ "recipe": {
+  "T": 300.0,
+  "F": 20.0,
+  "dwell": 5.0,
+  "F_melt": 20.0,
+  "chuck_T": 150.0,
+  "bump_n": 400.0,
+  "bump_d_um": 50.0,
+  "ramp": 15.0,
+  "flexure": true,
+  "force_control": true,
+  "coolant": true,
+  "door_closed": true
+ }
+}

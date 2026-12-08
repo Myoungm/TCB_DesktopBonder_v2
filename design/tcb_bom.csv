@@ -1,0 +1,98 @@
+﻿그룹,부품명,형번/도번,재질,형상 출처,부피[cm3],질량[g](추정),비고
+structure,base_plate,TCB-ST-001,Al 6061-T6,design,6258.24,16897.3,"평면도 0.02, Ra 1.6 상면"
+structure,base_ribs,TCB-ST-002,Al 6061-T6,design,2352.0,6350.4,"격자 리브 3×3, 용접 대신 볼트+핀 체결"
+structure,foot_1,C-CFJFNV10-100,강/방진고무,vendor,74.1,,방진 레벨링 마운트 M10
+structure,foot_nut_1,C-CFJFNV10-100,강,vendor,1.53,,고정 너트 (리브 하면에 체결)
+structure,foot_2,C-CFJFNV10-100,강/방진고무,vendor,74.1,,방진 레벨링 마운트 M10
+structure,foot_nut_2,C-CFJFNV10-100,강,vendor,1.53,,고정 너트 (리브 하면에 체결)
+structure,foot_3,C-CFJFNV10-100,강/방진고무,vendor,74.1,,방진 레벨링 마운트 M10
+structure,foot_nut_3,C-CFJFNV10-100,강,vendor,1.53,,고정 너트 (리브 하면에 체결)
+structure,foot_4,C-CFJFNV10-100,강/방진고무,vendor,74.1,,방진 레벨링 마운트 M10
+structure,foot_nut_4,C-CFJFNV10-100,강,vendor,1.53,,고정 너트 (리브 하면에 체결)
+x_axis,x_riser_R,TCB-XA-002,Al 6061-T6,design,253.8,685.3,레일 라이저 27 mm
+x_axis,x_rail_R,SSE2B13-470,스테인리스,vendor,36.74,,MISUMI 미니어처 LM 레일
+x_axis,x_block_R-1,SSE2B13-470,스테인리스,vendor,7.23,,LM 블록
+x_axis,x_block_R1,SSE2B13-470,스테인리스,vendor,7.23,,LM 블록
+x_axis,x_riser_F,TCB-XA-002,Al 6061-T6,design,253.8,685.3,레일 라이저 27 mm
+x_axis,x_rail_F,SSE2B13-470,스테인리스,vendor,36.74,,MISUMI 미니어처 LM 레일
+x_axis,x_block_F-1,SSE2B13-470,스테인리스,vendor,7.23,,LM 블록
+x_axis,x_block_F1,SSE2B13-470,스테인리스,vendor,7.23,,LM 블록
+x_axis,x_screw,BSX0802-240,SCM415,vendor,11.98,,MISUMI 정밀 볼스크류 C3 Ø8 리드2
+x_axis,x_nut,BSX0802-240,SCM415,vendor,8.94,,너트
+x_axis,x_nut_bracket,BNFB802S-18,S45C,vendor,23.76,,너트 브래킷 H18
+x_axis,x_BSW8,BSW8,S45C,vendor,31.11,,고정측 서포트
+x_axis,x_BUN8,BUN8,S45C,vendor,17.22,,지지측 서포트
+x_axis,x_sup_spacers,TCB-XA-003,Al 6061-T6,design,11.76,31.8,서포트 높이 스페이서 5 mm
+x_axis,x_coupling,CPLCN20-5-6,Al,vendor,5.92,,커플링 Ø5–Ø6
+x_axis,x_motor_plate,TCB-XA-004,Al 6061-T6,design,14.43,39.0,모터 플레이트 (파일럿 Ø22 H7)
+x_axis,x_motor,C-42STM02,-,vendor,68.91,,MISUMI 이코노미 스테핑 모터 □42 (0.4 N·m) 정품 STEP
+x_axis,x_carriage,TCB-XA-001,Al 6061-T6,design,755.79,2040.6,
+stage,uvw_base,UVW 정렬 스테이지 (시판품 미선정),-,approx,495.0,,U/V/W 구동부 3개 내장형 외형
+stage,uvw_table,UVW 상판,-,approx,259.2,,
+stage,chuck_insulator,TCB-SG-002,PEEK 또는 MACOR,design,60.0,,기판 예열 열차단
+stage,vacuum_chuck,TCB-SG-001,Al 6061-T6 + 필름히터,design,99.98,,"평면도 0.005, Ra 0.4"
+work,substrate,,FR-4/Si,design,0.9,,
+stage,die_tray,TCB-SG-003,ESD 수지,design,203.85,,
+work,die,,Si,design,0.05,,
+structure,column,TCB-ST-003,Al 6061-T6,design,4089.49,11041.6,"앞면 평면도 0.01, 베이스 직각도 0.01/100"
+structure,gusset_R,TCB-ST-004,Al 6061-T6,design,135.0,364.5,
+structure,gusset_L,TCB-ST-004,Al 6061-T6,design,135.0,364.5,
+z_axis,z_rail_R,TCB-ZA-004,Al 6061-T6,design,181.3,489.5,레일 라이저 37 mm
+z_axis,z_rail_L,TCB-ZA-004,Al 6061-T6,design,181.3,489.5,레일 라이저 37 mm
+z_axis,z_slider,TCB-ZA-001,Al 6061-T6,design,328.39,886.7,레일 체결면 평행도 0.01
+z_axis,BSX1202_screw,BSX1202-200,SCM,vendor,20.26,,"MISUMI 정품 STEP: 나사 Ø12 L200, 지지측 축단 Ø8, 고정측 Ø10/M10, 모터측 Ø8"
+z_axis,BSX1202_nut,BSX1202-200 (너트),-,vendor,15.71,,"MISUMI 정품 STEP: 플랜지 Ø44×8, 본체 Ø25"
+z_axis,BUN10_support,BUN10,-,vendor,38.96,,"MISUMI 정품 STEP: W70·T20·H25, 스냅링 홈 정합"
+z_axis,BSW10_support,BSW10,-,vendor,63.41,,"MISUMI 정품 STEP: W70·T30(+로크너트)·H25, 축 단차-칼라 정합(위치 166.7 mm)"
+z_axis,BNFB1202S_nut_bracket,BNFB1202S-25,-,vendor,41.48,,"MISUMI 정품 STEP: 축심→장착면 25 mm, 두께 28"
+z_axis,coupling,CPLCN20-5-8,Al,vendor,5.62,,"MISUMI 정품 STEP: Ø20×26, 보어 Ø8(나사측)/Ø5(모터측), 1 N·m"
+z_axis,motor_bracket,TCB-ZA-003,Al 6061-T6,design,24.38,65.8,
+z_axis,motor_bracket_wall,TCB-ZA-003,Al 6061-T6,design,13.44,36.3,
+z_axis,z_motor,C-42STM02,-,vendor,68.91,,"MISUMI 이코노미 스테핑 모터 □42 (0.4 N·m, 축 Ø5) 정품 STEP — 브레이크 없음: 정전 유지 대책 필요"
+head,arm,TCB-HD-006,Al 6061-T6,design,132.02,356.5,
+head,compliance_flexure,TCB-HD-005,SUS304,design,19.96,158.3,평행 판스프링 플렉셔 k≈25 N/mm (외형만 표시)
+head,loadcell,로드셀 100 N급 (미선정),-,approx,8.48,,
+head,cooling_jacket,TCB-HD-004,Al 6061-T6,design,19.97,53.9,"드릴 유로 Ø6 3패스(약 124 mm), 냉각수 1.0 L/min"
+head,water_fitting_R,KQ2H04-M5A,황동/수지,vendor,0.61,,"SMC 원터치 피팅 Ø4 튜브, M5 (입구 −x / 출구 +x)"
+head,water_fitting_L,KQ2H04-M5A,황동/수지,vendor,0.61,,"SMC 원터치 피팅 Ø4 튜브, M5 (입구 −x / 출구 +x)"
+head,macor_insulator,TCB-HD-003,MACOR,design,10.34,26.1,도면 참조
+head,aln_heater,세라믹 펄스 히터 (시판 등급),AlN,approx,2.0,6.5,
+head,bond_tool,TCB-HD-001,SiC,design,0.6,1.9,흡착면 평면도 0.001
+optics,optics_beam,TCB-OP-001,Al 6061-T6,design,76.0,205.2,
+optics,optics_beam_bracket,TCB-OP-002,Al 6061-T6,design,48.0,129.6,
+optics,optics_carrier,TCB-OP-003,Al 6061-T6,design,151.2,408.2,빔 하면 LM(미선정)
+optics,prism_probe,듀얼뷰 빔스플리터 프로브,광학유리/Al 하우징,approx,5.76,,
+optics,relay_prism,릴레이 프리즘 (프로브→렌즈 광축 상승),광학유리/Al 하우징,approx,4.8,,
+optics,telecentric_lens,텔레센트릭 렌즈 (시판 등급),-,approx,77.75,,
+optics,camera,5 MP 머신비전 카메라,-,approx,63.69,,
+optics,coax_light,동축 LED 조명,-,approx,6.4,,
+safety,control_box,TCB-EL-001,SPCC,design,1525.11,,드라이버·SSR·PLC/MCU·24V
+z_axis,z_lmrail_R,SSE2B13-245 (레일),SUS440C,vendor,19.14,,"MISUMI 정품 STEP: 레일폭 12, 높이 7.5, L245, 구멍 피치 25"
+z_axis,z_block_R0,SSE2B13-245 (블록),SUS440C,vendor,7.23,,"MISUMI 정품 STEP: 블록 27×33.9, H13, 탭 M3 B20×C15"
+z_axis,z_block_R1,SSE2B13-245 (블록),SUS440C,vendor,7.23,,"MISUMI 정품 STEP: 블록 27×33.9, H13, 탭 M3 B20×C15"
+z_axis,z_lmrail_L,SSE2B13-245 (레일),SUS440C,vendor,19.14,,"MISUMI 정품 STEP: 레일폭 12, 높이 7.5, L245, 구멍 피치 25"
+z_axis,z_block_L0,SSE2B13-245 (블록),SUS440C,vendor,7.23,,"MISUMI 정품 STEP: 블록 27×33.9, H13, 탭 M3 B20×C15"
+z_axis,z_block_L1,SSE2B13-245 (블록),SUS440C,vendor,7.23,,"MISUMI 정품 STEP: 블록 27×33.9, H13, 탭 M3 B20×C15"
+head,loadcell_cable,로드셀 케이블,-,approx,0.31,,
+stage,uvw_drive_U,UVW U축 구동부,-,approx,16.5,,
+stage,uvw_drive_V,UVW V축 구동부,-,approx,16.5,,
+stage,uvw_drive_W,UVW W축 구동부,-,approx,16.5,,
+optics,lens_ring,렌즈 포커스 링,-,approx,2.41,,
+safety,cover_post_1,HFS5-2020-480,Al 6063,vendor,87.72,,커버 기둥
+safety,cover_post_2,HFS5-2020-480,Al 6063,vendor,87.72,,커버 기둥
+safety,cover_post_3,HFS5-2020-480,Al 6063,vendor,87.72,,커버 기둥
+safety,cover_post_4,HFS5-2020-480,Al 6063,vendor,87.72,,커버 기둥
+safety,cover_beam_x1,HFS5-2020-520,Al 6063,vendor,95.03,,커버 상부 보
+safety,cover_beam_x2,HFS5-2020-520,Al 6063,vendor,95.03,,커버 상부 보
+safety,cover_beam_y1,HFS5-2020-520,Al 6063,vendor,95.03,,커버 상부 보
+safety,cover_beam_y2,HFS5-2020-520,Al 6063,vendor,95.03,,커버 상부 보
+safety,cover_door_front,TCB-SF-001,PC 4 mm,design,956.8,,"투명 폴리카보네이트, 전면 도어 인터록"
+safety,cover_back,TCB-SF-001,PC 4 mm,design,956.8,,"투명 폴리카보네이트, 전면 도어 인터록"
+safety,cover_left,TCB-SF-001,PC 4 mm,design,956.8,,"투명 폴리카보네이트, 전면 도어 인터록"
+safety,cover_right,TCB-SF-001,PC 4 mm,design,956.8,,"투명 폴리카보네이트, 전면 도어 인터록"
+safety,cover_top,TCB-SF-001,PC 4 mm,design,1081.6,,"투명 폴리카보네이트, 전면 도어 인터록"
+safety,door_handle,도어 손잡이,Al,approx,16.8,,
+safety,door_interlock,도어 인터록 스위치 (안전 등급),-,approx,10.8,,
+safety,estop_box,비상정지 박스,-,approx,50.0,,
+safety,estop,"비상정지 버튼 (2접점, 수동 복귀)",-,approx,10.9,,
+safety,tower_lamp,상태 표시등 (가열 중 적색),-,approx,18.85,,
